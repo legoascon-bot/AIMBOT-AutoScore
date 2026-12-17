@@ -1,0 +1,1 @@
+{"name":"aimbot-autoscore","private":true,"type":"module","scripts":{"dev":"node scripts/dev.mjs","build":"node scripts/build.mjs"}}
