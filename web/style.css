@@ -1,0 +1,149 @@
+:root{color-scheme:dark;--bg:#111411;--panel:#1a1e1a;--border:#353c34;--muted:#a8b2a7;--ink:#f3f5ef;--green:#bef264;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select{font:inherit}button{border:0;cursor:pointer;font-weight:700;min-height:44px;touch-action:manipulation}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:3px}input{min-width:0}header{max-width:1160px;margin:auto;padding:17px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:10px}.logo{height:39px;width:39px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);font-size:29px;font-weight:800;border-radius:10px;line-height:1}.brand strong{font-size:21px;letter-spacing:-.7px}.brand strong span{color:var(--green)}.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.2;letter-spacing:1px}.outline,.primary{padding:10px 14px;border:1px solid #434c40;border-radius:9px;color:var(--ink);background:#282e28}.primary{background:var(--green);border-color:var(--green);color:#15200a;font-weight:800}.small{font-size:14px;padding:8px 11px}.primary:hover:not(:disabled),.outline:hover:not(:disabled){filter:brightness(1.13)}main{max-width:1160px;padding:16px 18px;margin:auto}.modes{display:flex;gap:4px;padding:4px;background:#1a201a;border:1px solid var(--border);border-radius:11px;width:100%;max-width:440px;margin-bottom:16px}.mode{min-height:42px;border-radius:7px;flex:1;background:transparent;color:var(--muted)}.mode.active{background:#37472a;color:var(--green)}.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;min-width:0}.layout{display:grid;grid-template-columns: minmax(0, .8fr) minmax(0,1.3fr);gap:14px;align-items:start}.score{position:sticky;top:15px}.players{display:flex;gap:8px;margin-bottom:10px}.player{border:1px solid var(--border);padding:11px 8px;display:flex;justify-content:space-between;flex:1;gap:6px;border-radius:8px;color:var(--muted);font-size:14px}.player.active{color:var(--green);border-color:#63793d;background:#29351f}.player span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.remaining{text-align:center;background:#27331d;border:1px solid #3c512c;border-radius:12px;padding:18px 10px}.eyebrow{color:var(--green);font-size:15px;font-weight:750}.remaining>div{color:var(--green);font-weight:850;font-size:clamp(72px,10vw,122px);line-height:1.02;letter-spacing:-5px;font-variant-numeric:tabular-nums;margin:5px 0}.remaining .muted{letter-spacing:.7px;font-size:12px}.muted{color:var(--muted);font-size:14px}.visit{margin:16px 0 12px}.visit-header{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}.visit-header strong{font-size:16px;color:var(--ink)}.darts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.dart{border:1px solid var(--border);background:#151915;border-radius:10px;text-align:center;padding:11px 5px;color:var(--muted);font-weight:500;min-height:64px}.dart strong{display:block;font-size:22px;color:var(--ink)}.dart span{font-size:12px}.dart.hit{border-color:#577343;background:#293822}.dart.empty strong{color:#7b887b}.tip{text-align:center;color:var(--green);font-size:14px;font-weight:650;margin:10px 0 0}.score-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.camera-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;margin-bottom:10px}.dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-right:5px}.dot.idle{background:var(--muted)}.dot.warn{background:#e8bc5c}.viewport{position:relative;width:100%;aspect-ratio:4/3;background:#101510;border:1px solid #39433d;border-radius:10px;overflow:hidden;isolation:isolate}.viewport>video,.viewport>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}video{visibility:hidden}.viewport.live video{visibility:visible}.overlayIntro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;padding:15px;text-align:center;background:#111711;z-index:3}.overlayIntro h2{margin:0;font-size:22px}.cameraIcon{font-size:40px;color:var(--green);line-height:1}.overlayIntro p{max-width:255px;font-size:14px;line-height:1.4;margin:0 0 6px;color:var(--muted)}.message{padding:11px 0 0;color:var(--muted);display:grid;gap:4px}.message b{color:var(--green);font-size:16px}.message span{font-size:14px;line-height:1.4}.candidate{border:1px solid #7d984b;background:#28361c;border-radius:10px;padding:12px;margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}.candidate strong{font-size:24px}.candidate p{margin:4px 0 0;font-size:14px;color:#d4dfca}.candidate-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.candidate-actions button{min-width:62px}.camera-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.online{margin-bottom:14px}.online-entry{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.online-entry input{padding:12px 10px;background:#111711;border:1px solid #465044;border-radius:8px;color:var(--ink);text-transform:uppercase;flex:1;max-width:190px}.room-top p{margin:7px 0;font-size:14px;color:var(--muted)}.room-main{display:flex;flex-direction:column;gap:12px}.room-code{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.room-code span{color:var(--muted);font-size:13px}.room-code strong{font-size:22px;color:var(--green);letter-spacing:2px;font-family:ui-monospace,monospace}.room-actions{display:flex;flex-wrap:wrap;gap:8px}.remote{position:relative;width:100%;max-width:240px;aspect-ratio:16/10;background:#101510;border:1px solid var(--border);border-radius:8px;overflow:hidden}.remote video{visibility:visible;width:100%;height:100%;object-fit:contain;display:block}.remote #remoteHint{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;background:#101510}#roomControls{display:grid;grid-template-columns:1fr 240px;align-items:start;gap:8px 14px}#roomControls #mediaStatus{margin:0;grid-column:1}#roomControls .remote{grid-row:1/3;grid-column:2}.footnote{color:var(--muted);font-size:13px;margin:12px 0;text-align:center}dialog{border:1px solid var(--border);border-radius:14px;color:var(--ink);background:var(--panel);max-width:360px;width:calc(100% - 34px);padding:21px}dialog::backdrop{background:#000b}dialog h2{margin:0;font-size:20px}dialog form{display:grid;gap:12px}dialog select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;background:#101510;color:var(--ink);font-size:17px}.dialog-actions{display:flex;gap:8px}.dialog-actions button{flex:1}
+@media(max-width:780px){main{padding:10px 12px}header{padding:12px}.layout{grid-template-columns:1fr;gap:10px}.score{position:static;padding:11px}.camera{padding:12px}.remaining{padding:10px}.remaining>div{font-size:76px;margin:0}.visit{margin:9px 0}.darts{margin-top:5px}.dart{min-height:47px;padding:5px}.dart strong{font-size:20px}.tip{margin-top:7px}.players{margin-bottom:6px}.player{padding:7px}.camera-actions{gap:6px}.modes{margin-bottom:10px;max-width:none}.online{padding:11px;margin-bottom:10px}#roomControls{grid-template-columns:1fr 140px}#roomControls .remote{max-width:140px}.room-code strong{font-size:18px}.room-actions button{font-size:12px;min-height:36px;padding:7px}.room-code span{display:none}.room-code button{min-height:36px;font-size:12px}.room-code{gap:6px}.remote{aspect-ratio:4/3}header .small{min-height:38px}.online-entry input{min-width:105px;max-width:none}}
+
+/* One-screen game: camera scales to the available viewport, not to the
+   document width. The overlay and live video share the same fitted rectangle. */
+html{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header{width:100%;max-width:1160px;flex:0 0 auto;margin:0 auto;padding:8px 14px;min-height:48px}
+.brand .logo{width:32px;height:32px;font-size:23px}
+main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:8px 12px 10px;margin:0 auto}
+.modes{flex:none;margin:0;padding:3px;max-width:440px}
+.mode{min-height:34px;font-size:14px}
+.layout{flex:1;min-height:0;display:grid;align-items:stretch;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:10px}
+.score{position:static;align-self:start;padding:12px}
+.score .players:empty{display:none}
+.camera{display:flex;flex-direction:column;min-height:0;padding:10px;gap:7px;overflow:hidden}
+.camera-top{flex:none;min-height:32px;margin:0;gap:6px}
+.cal-buttons{display:flex;align-items:center;gap:5px}
+.camera-top button,.camera-actions button{min-height:34px;padding:5px 8px;font-size:13px}
+.viewport{flex:1;min-height:0;aspect-ratio:auto!important;width:100%;height:auto}
+.viewport>video,.viewport>canvas{position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;object-fit:fill}
+.overlayIntro{padding:10px;gap:6px}
+.overlayIntro h2{font-size:20px}
+.overlayIntro p{max-width:280px;font-size:14px;margin:0;line-height:1.3}
+.overlayIntro button{min-height:40px}
+.message{flex:none;padding:0;gap:2px;min-height:0}
+.message b{font-size:15px;line-height:1.2}
+.message span{font-size:13px;line-height:1.25}
+.message span:empty{display:none}
+.camera-actions{flex:none;display:flex;flex-wrap:nowrap;margin:0;gap:5px}
+.camera-actions:has(button:not([hidden])) button{flex:1}
+.camera-actions:not(:has(button:not([hidden]))){display:none}
+.candidate{flex:none;margin:0;padding:7px 8px;gap:5px;flex-wrap:nowrap;align-items:center}
+.candidate strong{font-size:19px}
+.candidate p{font-size:12px;margin:0}
+.candidate-actions{flex-wrap:nowrap;gap:4px}
+.candidate-actions button{min-height:36px;font-size:12px;padding:5px 8px;min-width:0}
+.online{flex:none;margin:0;padding:7px 9px}
+.online-entry{gap:5px;flex-wrap:nowrap}
+.online-entry button{min-height:37px;font-size:13px;padding:6px 9px}
+.online-entry input{min-width:0;max-width:none;padding:7px;font-size:16px}
+.room-top p{margin:3px 0;font-size:12px}
+.room-main{gap:5px}
+.room-code{gap:5px}
+.room-code span{display:none}
+.room-code strong{font-size:17px}
+.room-code button,.room-actions button{min-height:32px;font-size:12px;padding:5px 7px}
+.room-actions{gap:4px}
+#roomControls{grid-template-columns:minmax(0,1fr) 100px;gap:3px 8px}
+#roomControls .remote{width:100%;height:70px;aspect-ratio:auto}
+#roomControls #mediaStatus{font-size:11px}
+.remote #remoteHint{font-size:11px;padding:4px;text-align:center}
+@media(max-width:780px) {
+ main{gap:6px;padding:6px 8px 8px}
+ header{padding:5px 10px}
+ header .small{min-height:34px;padding:6px 9px;font-size:13px}
+ .brand strong{font-size:19px}
+ .brand small{font-size:10px}
+ .modes{max-width:none}
+ .layout{display:flex;flex-direction:column;gap:6px}
+ .score{flex:none;width:100%;padding:8px;display:grid;grid-template-columns:104px minmax(0,1fr);gap:6px;align-items:stretch}
+ .players{grid-column:1/-1;margin:0;gap:5px}
+ .player{font-size:13px;padding:3px 7px}
+ .remaining{padding:4px 3px;display:flex;flex-direction:column;justify-content:center;min-height:0;border-radius:8px}
+ .remaining>div{font-size:47px;line-height:1.05;letter-spacing:-2px;margin:2px 0}
+ .remaining .eyebrow{font-size:11px}
+ .remaining .muted{font-size:9px;letter-spacing:0}
+ .visit{margin:0;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0}
+ .visit-header{font-size:12px}
+ .visit-header strong{font-size:13px}
+ .darts{gap:4px;margin:0}
+ .dart{min-height:39px;padding:2px;border-radius:7px}
+ .dart strong{font-size:17px}
+ .dart span{font-size:10px}
+ .tip{font-size:12px;line-height:1.15;margin:0}
+ .score-actions{grid-column:1/-1;gap:5px}
+ .score-actions button{min-height:34px;padding:4px 7px;font-size:13px}
+ .camera{flex:1;padding:7px;gap:5px}
+ .camera-top .muted{font-size:12px}
+ .camera-top button,.camera-actions button{font-size:11px;padding:4px 6px;min-height:32px}
+ .message b{font-size:14px}
+ .message span{font-size:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .layout{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.3fr)}
+ header{min-height:38px;padding:3px 10px}
+ header .brand small{display:none}
+ main{padding:4px 8px;gap:4px}
+ .modes{max-width:320px}
+ .mode{min-height:29px;font-size:12px}
+ .score{display:block;padding:7px;align-self:stretch}
+ .remaining{padding:3px}
+ .remaining>div{font-size:50px;margin:0;line-height:1}
+ .visit{margin:5px 0;gap:3px}
+ .dart{min-height:35px;padding:2px}
+ .dart strong{font-size:15px}
+ .tip{font-size:11px;margin:3px 0}
+ .score-actions button{min-height:30px;font-size:12px}
+ .camera{padding:5px;gap:4px}
+ .camera-top{min-height:27px}
+ .camera-top button,.camera-actions button{min-height:27px;padding:3px 6px}
+ .message b{font-size:13px}
+ .message span{font-size:11px}
+ .online{padding:4px 6px}
+ #roomControls .remote{height:43px}
+ .room-top p{margin:1px 0;font-size:11px}
+}
+@media(max-width:780px){
+ .online{padding:5px 7px}
+ .room-top p{margin:0 0 3px;font-size:11px;line-height:1.15}
+ #roomControls{grid-template-columns:minmax(0,1fr) 83px;gap:2px 6px}
+ #roomControls .remote{height:56px}
+ #roomControls #mediaStatus{font-size:11px;line-height:1.15}
+ .room-code button,.room-actions button{min-height:27px;font-size:11px;padding:3px 6px}
+ .room-code strong{font-size:15px}
+ .room-main{gap:3px}
+ .room-actions{flex-wrap:nowrap;gap:3px}
+ .room-actions button{flex:1;white-space:nowrap;min-width:0}
+ .score{padding:6px;gap:4px}
+ .score-actions button{min-height:31px}
+ .players .player{padding:2px 5px}
+ .candidate p{font-size:11px;line-height:1.1}
+}
+@media(max-width:350px){
+ #roomControls{grid-template-columns:minmax(0,1fr) 63px}
+ #roomControls .remote{height:52px}
+ .room-actions button{font-size:10px;padding:3px 4px}
+}
+/* The visible viewport is the same selected crop used by the detector. */
+.frameView{position:absolute;overflow:hidden;left:50%;top:50%;transform:translate(-50%,-50%);background:#101510;touch-action:none}
+.frameView>video,.frameView>canvas{position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;transform:none;inset:auto}
+.frameView>canvas{touch-action:none;cursor:crosshair}
+.viewport.live .frameView video{visibility:visible}
+.zoom-row{display:flex;align-items:center;gap:6px;flex:none;min-height:32px}
+.zoom-row input{min-width:40px;flex:1;accent-color:var(--green);height:30px;touch-action:pan-x}
+.zoom-row button{min-width:34px;min-height:32px;padding:3px 7px;font-size:14px}
+.zoom-row output{font-size:13px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;min-width:37px;text-align:center}
+#zoomReset{font-size:11px;padding:4px 6px}
+@media(max-width:780px){
+ .zoom-row{min-height:29px;gap:4px}
+ .zoom-row button{min-height:29px;min-width:29px;padding:3px 5px}
+ .zoom-row input{height:28px}
+ .zoom-row output{font-size:12px}
+ .camera-top .muted{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+.header-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.header-actions button{white-space:nowrap}#voiceToggle[aria-pressed="true"]{color:var(--green)}@media(max-width:370px){header .brand strong{font-size:17px}header .brand{gap:5px}.header-actions{gap:4px}header .header-actions button{font-size:12px;padding:5px 6px}}
+
+.ai-credit{color:inherit;text-decoration:underline;text-underline-offset:2px}.ai-credit:hover{color:var(--green)}

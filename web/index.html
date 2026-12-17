@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141714">
+<title>AIMBOT — 501</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><div class="logo">◎</div><div><strong>AIMBOT<span>.</span></strong><small>501 · V15 · <a href="ai-info.html" target="_blank" rel="noopener" class="ai-credit">IA</a></small></div></div><div class="header-actions"><button id="voiceToggle" class="outline small" type="button" aria-pressed="true" aria-label="Annonces vocales">Voix ON</button><button id="newGame" class="outline small">Recommencer</button></div></header>
+<main>
+<nav class="modes" aria-label="Mode de jeu"><button id="soloMode" class="mode active" aria-pressed="true">Solo</button><button id="onlineMode" class="mode" aria-pressed="false">À deux en ligne</button></nav>
+<section class="online panel" id="onlinePanel" hidden>
+ <div id="onlineEntry"><div class="online-entry"><button class="primary" id="createRoom">Créer un salon</button><input id="roomInput" placeholder="Code du salon" maxlength="8" autocomplete="off" autocapitalize="characters" aria-label="Code du salon"><button class="outline" id="joinRoom">Rejoindre</button></div></div>
+ <div class="room-top"><p id="onlineStatus">Crée un salon ou rejoins celui de ton adversaire.</p><span id="roomBadge" hidden></span></div>
+ <div id="roomControls" hidden>
+ <div class="room-main"><div class="room-code"><span>Code du salon</span><strong id="roomCode"></strong><button class="outline small" id="copyCode">Copier</button></div><div class="room-actions"><button class="outline small" id="micToggle">Micro OFF</button><button class="outline small" id="videoToggle">Caméra OFF</button><button class="outline small" id="leaveRoom">Quitter</button></div></div>
+ <div class="remote"><video id="remoteVideo" playsinline autoplay></video><div id="remoteHint">Caméra adverse</div></div><p class="muted" id="mediaStatus">Audio/vidéo en attente</p></div>
+</section>
+<div class="layout">
+ <section class="score panel">
+  <div id="players" class="players"></div>
+  <div class="remaining"><span id="activeName" class="eyebrow">SOLO</span><div id="remaining">501</div><span id="remainingLabel" class="muted">POINTS RESTANTS</span></div>
+  <div class="visit"><div class="visit-header"><span>Volée</span><strong id="visitTotal">0 pts</strong></div><div id="darts" class="darts"></div><p class="tip" id="turnTip">Lance trois fléchettes.</p></div>
+  <div class="score-actions"><button id="miss" class="outline">Manqué (0)</button><button id="next" class="outline" disabled>Volée suivante</button></div>
+ </section>
+ <section class="camera panel">
+  <div class="camera-top"><div id="cameraStatus" class="muted"><i class="dot idle"></i> Caméra inactive</div><div class="cal-buttons"><button class="outline small" id="calHelp" hidden>Manuel</button><button class="outline small" id="calibrate" hidden>Recalibrer</button></div></div>
+  <div id="viewport" class="viewport"><div id="frameView" class="frameView"><video id="video" playsinline muted></video><canvas id="board" aria-label="Image de la cible et points détectés"></canvas></div>
+   <div id="intro" class="overlayIntro"><h2>Cadre ta cible</h2><p>Cible entière, chiffres visibles, bien éclairée. Garde la caméra fixe.</p><button id="start" class="primary">Activer la caméra</button></div>
+  </div>
+  <div class="zoom-row" id="zoomRow" hidden><button id="zoomOut" class="outline small" aria-label="Dézoomer">−</button><input id="zoom" type="range" min="1" max="4" step="0.05" value="1" aria-label="Zoom caméra"><button id="zoomIn" class="outline small" aria-label="Zoomer">+</button><output id="zoomValue" for="zoom">1,0×</output><button id="zoomReset" class="outline small" aria-label="Réinitialiser le cadrage">Reset</button></div>
+  <div class="message" id="message" aria-live="polite"><b>Calibration automatique</b><span>La cible sera reconnue dès que la caméra est activée.</span></div>
+  <div class="candidate" id="candidate" hidden><div><strong id="candidateScore">—</strong><p>Touche la pointe pour corriger, puis OK.</p></div><div class="candidate-actions"><button class="primary" id="accept">OK</button><button class="outline" id="flip" hidden>Autre zone</button><button class="outline" id="reject">Annuler</button></div></div>
+  <div class="camera-actions"><button id="manual" class="outline small" hidden>Pointer</button><button id="scan" class="outline small" hidden>Scanner</button><button id="switchCam" class="outline small" hidden>Caméra</button><button id="stop" class="outline small" hidden>Couper</button></div>
+ </section>
+</div>
+
+</main>
+<dialog id="editDialog"><form id="editForm"><h2>Corriger la fléchette</h2><label for="editScore">Score</label><select id="editScore"></select><div class="dialog-actions"><button class="outline" type="button" id="editCancel">Annuler</button><button class="primary" type="submit">Valider</button></div><button class="outline" type="button" id="editPoint" hidden>Pointer la vraie pointe</button><button class="outline" type="button" id="editRemove">Supprimer la fléchette</button></form></dialog>
+<script src="geometry.js"></script><script src="framing.js"></script><script src="palette.js"></script><script src="bull.js"></script><script src="tip-model.js"></script><script src="vision.js"></script><script src="orientation.js"></script><script src="wires.js"></script><script src="calibration.js"></script><script src="impact.js"></script><script src="point-tip.js"></script><script src="announcer.js"></script><script src="neural.js"></script><script src="temporal.js"></script><script src="adaptive.js"></script><script src="learned-ranker.js"></script><script src="training.js"></script><script src="app.js"></script><script src="online.js"></script>
+</body></html>
