@@ -1,0 +1,11 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {execFileSync} from 'node:child_process';
+execFileSync(process.execPath,['scripts/build.mjs']);
+const {default:worker}=await import('../dist/server/index.js');
+const db=new DatabaseSync(':memory:');
+db.exec(fs.readFileSync('drizzle/0000_rooms.sql','utf8'));
+const env={DB:{prepare(q){const stmt=db.prepare(q);return {bind(...args){return {async run(){return {meta:stmt.run(...args)};},async first(){return stmt.get(...args);}};}};}}};
+const port=Number(process.env.PORT||3000);
+http.createServer(async(req,res)=>{try{const chunks=[];for await(const chunk of req)chunks.push(chunk);const body=Buffer.concat(chunks);const request=new Request('http://127.0.0.1:'+port+req.url,{method:req.method,headers:req.headers,...(req.method!=='GET'&&req.method!=='HEAD'?{body}: {})});const r=await worker.fetch(request,env);res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));}catch(e){res.writeHead(500);res.end('Preview error');}}).listen(port,'0.0.0.0',()=>console.log('Listening on '+port));

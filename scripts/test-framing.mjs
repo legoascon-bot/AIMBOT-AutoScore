@@ -1,0 +1,10 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const c=vm.createContext({});vm.runInContext(fs.readFileSync('web/geometry.js','utf8')+'\n'+fs.readFileSync('web/framing.js','utf8')+'\nthis.x={cropRect,wireCalibration,WIRE_POINTS,CARDINALS,homography,transform,scorePoint};',c);
+const {cropRect,wireCalibration,WIRE_POINTS,CARDINALS,homography,transform,scorePoint}=c.x;
+let r=cropRect(1080,1920,1.5,.5,.5);assert.equal(r.w,1080);assert.equal(r.h,1280);assert.equal(r.y,320);
+r=cropRect(1080,1920,3,.1,.9);assert.equal(r.x,0);assert.equal(r.y,1280);assert.equal(r.w,640);assert.equal(r.h,640);
+const projected=[[.35,.17],[.78,.45],[.49,.86],[.15,.59]],inv=homography(CARDINALS,projected);
+const taps=WIRE_POINTS.map(p=>transform(inv,p));const card=wireCalibration(taps);assert(card);card.forEach((p,i)=>assert(Math.hypot(p[0]-projected[i][0],p[1]-projected[i][1])<1e-8));
+const H=homography(card,CARDINALS);assert.equal(scorePoint(transform(H,transform(inv,[0,-.606]))).label,'T20');
+assert.equal(scorePoint(transform(H,transform(inv,[0,0]))).label,'Bull');
+console.log('Zoom / 4 exact wire junctions passed.');

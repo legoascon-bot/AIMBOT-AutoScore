@@ -1,0 +1,18 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const ctx=vm.createContext({console});
+vm.runInContext(['geometry.js','impact.js','wires.js','neural.js','temporal.js'].map(x=>fs.readFileSync('web/'+x,'utf8')).join('\n')+'\nthis.x={StableImpactBuffer,clearSceneLimit,scorePoint,homography,CARDINALS,neuralEvidence};',ctx);
+const {StableImpactBuffer,clearSceneLimit,scorePoint,homography,CARDINALS,neuralEvidence}=ctx.x;
+const buffer=new StableImpactBuffer(3),ref={},item={frameId:3,time:100,diff:{mask:new Uint8Array([1,1]),count:2}};
+assert.equal(buffer.push(ref,item),1);assert.equal(buffer.push(ref,{...item,time:300}),1);assert.equal(buffer.push(ref,{...item,frameId:4,time:500}),2);
+assert.equal(clearSceneLimit(200000,240),60);assert.equal(clearSceneLimit(200000,0),1200);assert.equal(clearSceneLimit(200000,20000),1200);
+assert.equal(scorePoint([NaN,0]).label,'Miss');
+const H=homography([[.5,.1],[.9,.5],[.5,.9],[.1,.5]],CARDINALS),frame={width:430,height:430},mask=new Uint8Array(430*430).fill(1);
+const theta=Math.PI/20,r=.7,at=(a)=>[.5+.4*r*Math.sin(a),.5-.4*r*Math.cos(a)];
+const a=at(theta-.035),b=at(theta+.035);
+const found=neuralEvidence([{tips:[{point:a,confidence:.85},{point:b,confidence:.83}]}],{dx:0,dy:0},frame,H,{mask},[],null);
+assert.equal(found.length,2);assert.notEqual(found[0].score.label,found[1].score.label);assert(found[0].modelConflict&&found[0].rival);
+const near=[{tips:[{point:a,confidence:.85}]}];
+assert.equal(neuralEvidence(near,{dx:0,dy:0},frame,H,{mask},[a],null).length,0);
+const clustered=neuralEvidence(near,{dx:0,dy:0},frame,H,{mask},[a],{point:a});
+assert.equal(clustered.length,1);assert(clustered[0].nearOld);
+console.log('V13: repeated frame rejection, empty-board threshold, invalid points, competing neural sectors passed.');

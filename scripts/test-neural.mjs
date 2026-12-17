@@ -1,0 +1,18 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const ctx=vm.createContext({console,Float32Array,Uint8Array});
+vm.runInContext(['geometry.js','impact.js','wires.js','neural.js'].map(x=>fs.readFileSync('web/'+x,'utf8')).join('\n')+'\nthis.x={decodeDartAI,neuralEvidence,neuralCrops,homography,CARDINALS,posePoint};',ctx);
+const {decodeDartAI,neuralEvidence,neuralCrops,homography,CARDINALS,posePoint}=ctx.x;
+const a=new Float32Array(20);a[0]=.9;a[16]=480;a[18]=240;
+const b=new Float32Array([.9,.8,.7,480,481,960,480,481,960]);
+const result=decodeDartAI([{shape:[1,3,3],data:b},{shape:[1,10,2],data:a}],{x:0,y:0,size:400,w:400,h:400});
+assert.equal(result.board.length,1);assert.equal(result.tips.length,2);
+assert.equal(result.tips[0].point[0],.5);assert.equal(result.tips[0].point[1],.5);
+const H=homography([[.5,.1],[.9,.5],[.5,.9],[.1,.5]],CARDINALS);
+const mask=new Uint8Array(400*400);for(let y=197;y<204;y++)for(let x=197;x<204;x++)mask[y*400+x]=1;
+const frame={width:400,height:400},pose={dx:0,dy:0};
+let evidence=neuralEvidence([result],pose,frame,H,{mask},[],null);
+assert.equal(evidence.length,1);assert.equal(evidence[0].score.label,'Bull');
+evidence=neuralEvidence([result],pose,frame,H,{mask},[[.5,.5]],null);assert.equal(evidence.length,0);
+evidence=neuralEvidence([result],pose,frame,H,{mask:new Uint8Array(mask.length)},[],null);assert.equal(evidence.length,0);
+assert.deepEqual(Array.from(posePoint([.51,.5],{dx:4,dy:0},400,400,true)),[.5,.5]);
+console.log('Neural adapter: decode, deduplication, scoring region, foreground, duplicate and pose tests passed.');

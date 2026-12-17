@@ -1,0 +1,16 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const ctx=vm.createContext({console});
+vm.runInContext(['geometry.js','tip-model.js','palette.js','vision.js','wires.js','impact.js','point-tip.js','learned-ranker.js','adaptive.js'].map(x=>fs.readFileSync('web/'+x,'utf8')).join('\n')+'\nthis.x={homography,CARDINALS,scorePoint,transform,learnedView,realTipFallback,mergeLearnedImpact,rankImpactCandidates,learnedTipPrior,REAL_RANK_WEIGHTS};',ctx);
+const {homography,CARDINALS,scorePoint,transform,learnedView,realTipFallback,mergeLearnedImpact,rankImpactCandidates,learnedTipPrior,REAL_RANK_WEIGHTS}=ctx.x;
+const frame={width:600,height:600};
+const frontal=[[.5,.1],[.9,.5],[.5,.9],[.1,.5]],angled=[[.49,.12],[.78,.5],[.49,.88],[.19,.5]];
+assert(!learnedView(frontal,frame));assert(learnedView(angled,frame));assert.equal(realTipFallback(frontal,frame).ratio,.135);assert.equal(realTipFallback(angled,frame).ratio,.044);assert.equal(learnedTipPrior({profiles:[]},'test',realTipFallback(angled,frame)).realView,true);
+assert(REAL_RANK_WEIGHTS.length===15&&REAL_RANK_WEIGHTS.every(Number.isFinite));
+const H=homography(frontal,CARDINALS);
+const ranked={score:{label:'20',value:20,mult:1},point:[.5,.2],ratio:.044,found:{point:[.5,.2],alternate:[.63,.19],otherCount:0,tipVisible:false},choices:[]};
+const got=mergeLearnedImpact(null,ranked,{},H,frame);
+assert(got.learnedReview&&!got.verified&&got.aiReview);
+const original={point:[.5,.3],alternate:[.63,.19],verified:true,tipVisible:true};
+assert.equal(mergeLearnedImpact(original,ranked,{},H,frame),original);
+assert.equal(rankImpactCandidates({eligible:[]},frame,frame,H,{realView:true}),null);
+console.log('V12: learned view gate, real prior, unverified candidate protection, empty candidate handling passed.');

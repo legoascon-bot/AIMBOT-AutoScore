@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const app=fs.readFileSync('web/app.js','utf8');
+const read=f=>fs.readFileSync('web/'+f+'.js','utf8');
+const ctx=vm.createContext({console,performance,navigator:{},clearTimeout,setTimeout});
+vm.runInContext(['geometry','impact','wires','neural'].map(read).join('\n')+'\n'+
+ app.slice(app.indexOf('const dartAI='),app.indexOf('let aiPending='))+
+ '\nthis.api={neuralEvidence,homography,CARDINALS,transform,scorePoint,needsDetail,reviewTips,fuseBoardTips,detailAI,inferDetail};',ctx);
+const {neuralEvidence,homography,CARDINALS,transform,scorePoint,needsDetail,reviewTips,fuseBoardTips,detailAI,inferDetail}=ctx.api;
+const p=[[.5,.1],[.9,.5],[.5,.9],[.1,.5]],H=homography(p,CARDINALS),inv=homography(CARDINALS,p);
+const frame={width:430,height:430},mask=new Uint8Array(430*430).fill(1),pose={dx:0,dy:0};
+const tip=(point,confidence)=>({point,confidence,score:scorePoint(transform(H,point)),near:1,agreement:1});
+const best=tip([.5,.30],.9),next=tip([.504,.30],.6);
+const pass=(id,t)=>({frameId:id,tips:[t]});
+const evidence=(a,b)=>neuralEvidence([a,b],pose,frame,H,{mask},[],null,inv)[0];
+const repeated=evidence(pass(3,best),pass(3,next));
+assert.equal(repeated.frames,1);assert.equal(repeated.point[0],.5);
+const independent=evidence(pass(3,best),pass(4,next));
+assert.equal(independent.frames,2);assert(Math.abs(independent.point[0]-.5016)<1e-8);
+const single=tip([.5,.5-.4*98/170],.8),triple=tip([.5,.5-.4*100/170],.97);
+const g=evidence(pass(4,single),pass(5,triple));
+assert(g.modelConflict);assert.equal(g.score.label,'T20');assert.equal(g.rival.score.label,'20');
+assert.equal(fuseBoardTips([single,triple],single.point,H,inv),single.point);
+assert.equal(fuseBoardTips([best,{...next,confidence:NaN}],best.point,H,inv),best.point);
+const found={...single,verified:false,tipVisible:false};
+assert(needsDetail(g,found,H));assert(!needsDetail({...best,agreement:2},best,H));
+const choices=reviewTips([single],[triple],found,frame,H);
+assert.equal(choices.length,2);assert.equal(choices[0].score.label,'T20');
+assert.equal(reviewTips([],[],null,frame,H).length,0);
+assert.equal(reviewTips([],[{...triple,nearOld:true}],null,frame,H).length,0);
+assert.equal(reviewTips([g],[],found,frame,H).length,2);
+assert.equal(detailAI.size,1280);
+let calls=0;detailAI.infer=async()=>{calls++;throw Error('offline');};
+ctx.navigator.connection={saveData:true};assert.equal(await inferDetail(frame,{}),null);assert.equal(calls,0);
+ctx.navigator.connection={};assert.equal(await inferDetail(frame,{}),null);
+assert.equal(await inferDetail(frame,{}),null);assert.equal(calls,1);
+console.log('V15: exposure deduplication, weighted fusion, wire conflicts, alternative points and offline fallback passed.');
